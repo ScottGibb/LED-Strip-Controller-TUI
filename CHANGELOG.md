@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.1](https://github.com/ScottGibb/LED-Strip-Controller-TUI/compare/v0.5.0...v0.5.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* sync the LED controller with uv and simplify its Dockerfile ([79095e5](https://github.com/ScottGibb/LED-Strip-Controller-TUI/commit/79095e5ca110ae492ef33006391bb1d1039e4d76))
+* use numeric IDs for nobody and dialout ([db62b10](https://github.com/ScottGibb/LED-Strip-Controller-TUI/commit/db62b103c06a208a8a494eab6dc2d2fdc7fb9edc))
+
 ## [0.5.0](https://github.com/ScottGibb/LED-Strip-Controller-TUI/compare/v0.4.1...v0.5.0) (2026-03-08)
 
 ### Features
