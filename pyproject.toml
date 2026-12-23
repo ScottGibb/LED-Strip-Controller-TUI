@@ -8,5 +8,5 @@ dependencies = [
   "pyserial>=3.5",
 ]
 
-# UV will use this file to determine project dependencies. Run `uv lock` to
-# generate a lockfile and `uv sync` to install.
+[tool.uv]
+package = false

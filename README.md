@@ -10,21 +10,31 @@ The Python command Line interface is a very simple python interface which allows
 
 ![System Diagram](./docs/cmd_line_system_diagram.drawio.svg)
 
-## Docker
+## Run locally
 
-As for Docker, the Dockerfile is held in this repository and can be created using the bash script run.sh. This does all the building of the image and the running of the container. At the moment the system runs in privileged mode which is not-ideal, however for the purpose of this software which is for debugging the hardware and ensuring that its running correctly, this should not matter much.
+From the repository root with uv and Python 3.10 or newer, run the following commands.
 
- There is also a docker-compose file attached to this repository. This can be used as a snippet for bigger applications which require multiple containers to be run.
+```sh
+uv sync --locked
+uv run --locked src/Main.py
+```
 
-## Installation Instructions
+Edit dependencies in `pyproject.toml` and run `uv lock` to update `uv.lock`.
 
-As for the installation of this program, the steps are listed below:
+## Run with Docker
 
-- Download Repository
-- navigate to current directory
-- run the run.sh script
-- Attach to the running container
-- Follow the command interface Instructions
+Run `sh run.sh` from the repository root to build the image and start the interactive controller.
+Choose `TCP-IP` and enter the controller's address and port.
+
+For serial communication, pass the device to Docker and grant access to its group.
+For example, on Linux with a controller at `/dev/ttyUSB0`, run the following commands.
+
+```sh
+docker build -t cmdline-controller:v1 .
+docker run -it --rm --device /dev/ttyUSB0 --group-add "$(stat -c %g /dev/ttyUSB0)" cmdline-controller:v1
+```
+
+Choose `Serial` and enter `/dev/ttyUSB0` when prompted. The separate Compose example runs the controller in privileged mode and includes Portainer.
 
 ## Useful Links
 
