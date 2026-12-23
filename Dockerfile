@@ -6,6 +6,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-cache
 
 COPY --chmod=go=rX src/ src/
-USER nobody:dialout
+# Debian nobody with dialout access for serial devices.
+USER 65534:20
 ENTRYPOINT [".venv/bin/python"]
 CMD ["-u", "src/Main.py"]
