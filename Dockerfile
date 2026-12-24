@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:0.13.9-python3.15-trixie-slim
+FROM ghcr.io/astral-sh/uv:0.14.0-python3.15-trixie-slim
 LABEL maintainer="Scott Gibb"
 
 WORKDIR /app
