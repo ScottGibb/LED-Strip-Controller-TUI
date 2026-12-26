@@ -4,7 +4,7 @@ requires-python = ">=3.10"
 
 [[package]]
 name = "commitment-info"
-version = "0.1.0"
+version = "0.2.0"
 source = { directory = "vendor/commitment-info" }
 dependencies = [
     { name = "tomli", marker = "python_full_version < '3.11'" },
