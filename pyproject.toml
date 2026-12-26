@@ -6,7 +6,11 @@ authors = [ { name = "Scott Gibb" } ]
 requires-python = ">=3.10"
 dependencies = [
   "pyserial>=3.5",
+  "commitment-info",
 ]
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+commitment-info = { path = "vendor/commitment-info" }

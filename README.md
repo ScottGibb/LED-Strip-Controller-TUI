@@ -12,29 +12,47 @@ The Python command Line interface is a very simple python interface which allows
 
 ## Run locally
 
-From the repository root with uv and Python 3.10 or newer, run the following commands.
+Use Python 3.10+, uv and Git with access to the private `commitment-info`
+repository. The controller pins it at `vendor/commitment-info`. Run the
+submodule update after cloning or changing branches, then start the app.
 
 ```sh
-uv sync --locked
+git submodule update --init --recursive
+uv run --locked src/Main.py --version
 uv run --locked src/Main.py
 ```
 
-Edit dependencies in `pyproject.toml` and run `uv lock` to update `uv.lock`.
+The version check exits before opening a connection. Git and a readable
+`.git` directory are required. Edit dependencies in `pyproject.toml` and
+run `uv lock` to update the lockfile.
 
 ## Run with Docker
 
-Run `sh run.sh` from the repository root to build the image and start the interactive controller.
-Choose `TCP-IP` and enter the controller's address and port.
-
-For serial communication, pass the device to Docker and grant access to its group.
-For example, on Linux with a controller at `/dev/ttyUSB0`, run the following commands.
+Build from a full local clone. Docker installs the pinned library from
+the local submodule. The version check exits before connecting to hardware.
 
 ```sh
+git submodule update --init --recursive
 docker build -t cmdline-controller:v1 .
+docker run --rm --network none cmdline-controller:v1 --version
+```
+
+Docker copies the working tree alongside `.git` so Git can detect local
+changes. Keep the image private because it contains the repository history
+and the private dependency.
+
+Use `sh run.sh` to build and run interactively. Choose `TCP-IP` and enter the
+controller's address and port. For serial communication, pass the device to
+Docker and grant access to its group. For example, on Linux with a controller at
+`/dev/ttyUSB0`, use the following command.
+
+```sh
 docker run -it --rm --device /dev/ttyUSB0 --group-add "$(stat -c %g /dev/ttyUSB0)" cmdline-controller:v1
 ```
 
-Choose `Serial` and enter `/dev/ttyUSB0` when prompted. The separate Compose example runs the controller in privileged mode and includes Portainer.
+Choose `Serial` and enter `/dev/ttyUSB0` when prompted.
+For Compose, run `docker compose build cmd_line_app`. The Compose example
+uses privileged mode and includes Portainer.
 
 ## Useful Links
 
