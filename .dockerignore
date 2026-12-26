@@ -1,0 +1,21 @@
+# Keep only the Git data used for the controller version.
+.git/*
+!.git/HEAD
+!.git/index
+!.git/objects
+!.git/refs
+!.git/packed-refs
+!.git/shallow
+vendor/commitment-info/.git
+
+**/.venv
+**/.env*
+**/.ssh
+**/.netrc
+**/.pypirc
+**/*.pem
+**/*.key
+**/.ruff_cache
+**/dist
+**/megalinter-reports
+**/__pycache__

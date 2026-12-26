@@ -1,14 +1,18 @@
 # Imports
+import argparse
 import binascii
-import serial
 import socket
+from pathlib import Path
+
+import serial
+from commitment_info import get_metadata
 
 # Local Imports
 from Communications.CommsProtocol import (
     create_constant_colour_message,
     create_fade_message,
-    create_rgb_message,
     create_hsb_message,
+    create_rgb_message,
 )
 from Communications.Types import CHANNEL, FADE_TYPE
 from UserInput import ask_user_numeric, ask_user_word
@@ -195,8 +199,23 @@ def user_loop(communicator: socket.socket | serial.Serial) -> None:
         print(binascii.hexlify(tx_msg))
 
 
+def version_info() -> str:
+    try:
+        return str(get_metadata(Path(__file__).resolve().parents[1]))
+    except (OSError, RuntimeError, ValueError) as error:
+        raise SystemExit(str(error)) from error
+
+
 def main() -> None:
     """Main function that sets up communication and starts the user interaction loop."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--version", action="store_true")
+    args = parser.parse_args()
+    print("LED Strip Controller TUI")
+    print(version_info())
+    if args.version:
+        return
+
     communicator: socket.socket | serial.Serial | None = None
     communicator_options = {"TCP-IP", "Serial"}
     user_message = (
